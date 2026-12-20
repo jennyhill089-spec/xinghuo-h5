@@ -120,6 +120,57 @@ input{display:block;border:1px solid #bed3c9;border-radius:9px;width:100%;paddin
 .parkbar svg{display:block;width:34px;height:28px;margin:0 auto 1px;padding:4px;border-radius:9px}
 .parkbar [aria-pressed=true]{color:#ffdfa7}
 .parkbar [aria-pressed=true] svg{background:#edd1a12b}
+/* ===== 园区服务页 5 tab ===== */
+.pk-hero{position:relative;aspect-ratio:1.55;background:linear-gradient(0deg,#003b31 3%,#003b31c9 28%,#003b3126 72%),var(--pic) center/cover;border-bottom:1px solid #e8cc9244}
+.pk-hero .k{position:absolute;right:5%;top:14px;font:12px/1.5 var(--ui);letter-spacing:.16em;color:#f4e3b7;text-shadow:0 1px 5px #00241c}
+.pk-hero .t{position:absolute;left:6%;bottom:15px;color:#f6e3b6;font:700 clamp(24px,7vw,34px)/1.25 "STXingkai","STKaiti",var(--kai);letter-spacing:.05em;text-shadow:0 2px 8px #00241c}
+.pk-hero .t small{display:block;font:400 13px/1.6 var(--ui);letter-spacing:.12em;color:#d9e8dc;margin-top:4px}
+.pk-wrap{padding:0 6% 26px}
+.pk-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 4px}
+.pk-stats .s{background:linear-gradient(135deg,#0a463a,#07362d);border:1px solid #e8cc9233;border-radius:12px;padding:13px 14px;position:relative;overflow:hidden}
+.pk-stats .s:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:linear-gradient(#eed397,#ac894a);border-radius:3px}
+.pk-stats .s b{font:700 23px/1.2 var(--kai);color:#f4dba4;padding-left:8px}
+.pk-stats .s span{display:block;font:12px/1.5 var(--ui);color:#b9d0c2;padding-left:8px;margin-top:3px}
+.pk-sec{font:700 19px/1.4 var(--kai);color:#f2d090;letter-spacing:.08em;margin:26px 2px 12px;padding-left:11px;border-left:3px solid #e8cc92;display:flex;align-items:center;justify-content:space-between}
+.pk-sec em{font:400 11px/1.4 var(--ui);letter-spacing:.1em;color:#9fc0aa;font-style:normal}
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pk-grid .g{background:#0b4235;border:1px solid #e8cc922b;border-radius:12px;padding:15px 6px;text-align:center;color:#e7d3a2}
+.pk-grid .g svg{width:24px;height:24px;color:#f0d295;margin-bottom:6px}
+.pk-grid .g span{display:block;font:14px/1.4 var(--kai);color:#e9dfc4}
+.pk-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 14px}
+.pk-chip{font:14px/1 var(--kai);padding:8px 15px;border-radius:18px;background:#0b4235;border:1px solid #e8cc9233;color:#cfe0d2}
+.pk-chip.on{background:linear-gradient(#e0241e,#9e0b16);border-color:transparent;color:#fff;font-weight:700}
+.pk-proj{background:linear-gradient(135deg,#0b483a,#073229);border:1px solid #e8cc9233;border-radius:14px;overflow:hidden}
+.pk-proj .ph{background:linear-gradient(135deg,var(--c1),var(--c2));padding:16px;display:flex;align-items:center;justify-content:space-between}
+.pk-proj .ph b{font:700 20px/1.3 var(--kai);color:#fff}
+.pk-proj .ph i{font:400 12px/1 var(--ui);font-style:normal;color:#ffe3b0;border:1px solid #ffdfa799;border-radius:12px;padding:5px 10px}
+.pk-proj .pm{display:flex;border-top:1px solid #e8cc9222}
+.pk-proj .pm div{flex:1;text-align:center;padding:12px 4px;color:#cfe0d2}
+.pk-proj .pm b{display:block;font:700 18px/1.3 var(--kai);color:#f2d090}
+.pk-proj .pm span{font:11px/1.4 var(--ui);color:#9fc0aa}
+.pk-card{background:linear-gradient(135deg,#0a463a,#07362d);border:1px solid #e8cc9230;border-radius:13px;padding:16px;margin-bottom:11px}
+.pk-card .h{font:700 18px/1.4 var(--kai);color:#f6e3b6;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pk-card .h i{font:400 11px/1 var(--ui);font-style:normal;color:#f0d295;border:1px solid #e8cc9266;border-radius:11px;padding:4px 9px;white-space:nowrap}
+.pk-card .d{font:14px/1.8 var(--kai);color:#cbddd0;margin:8px 0}
+.pk-card .m{font:13px/1.7 var(--ui);color:#a8c4b2;display:flex;flex-wrap:wrap;gap:3px 12px;margin:4px 0}
+.pk-card .btn2{margin-top:10px;display:inline-block;font:14px/1 var(--kai);padding:9px 20px;border-radius:9px;background:linear-gradient(112deg,#f4dba4,#dcba7d);color:#133a2d}
+.pk-card .prog{height:7px;background:#e8cc9218;border-radius:6px;overflow:hidden;margin-top:10px}
+.pk-card .prog i{display:block;height:100%;background:linear-gradient(90deg,#f4dba4,#dcba7d)}
+.pk-news{background:#fff;border-radius:12px;color:#2b2b2b;padding:4px 14px}
+.pk-news .n{padding:12px 0;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:flex-start}
+.pk-news .n:last-child{border-bottom:0}
+.pk-news .n i{width:7px;height:7px;border-radius:50%;background:#c8161d;margin-top:7px;flex:none}
+.pk-news .n b{font:14px/1.5 var(--ui);color:#333}
+.pk-news .n small{display:block;font:11px/1.5 var(--ui);color:#999;margin-top:3px}
+.pk-user{background:linear-gradient(135deg,#a3161c,#7a0e12);border-radius:14px;padding:20px;margin:16px 2px;display:flex;align-items:center;gap:14px}
+.pk-user .av{width:54px;height:54px;border-radius:50%;background:#ffe3b0;color:#9e0b16;font:700 22px/54px var(--kai);text-align:center;flex:none}
+.pk-user b{font:700 20px/1.4 var(--kai);color:#fff}
+.pk-user span{font:12px/1.4 var(--ui);color:#ffdfc0}
+.pk-tags{display:flex;flex-wrap:wrap;gap:8px}
+.pk-tags span{font:13px/1 var(--ui);padding:7px 12px;border-radius:8px;background:#e8cc9212;border:1px solid #e8cc9233;color:#e3d3a8}
+.pk-detail{background:#0b4235;border:1px solid #e8cc922b;border-radius:12px;padding:14px 16px;line-height:1.8;font:14px/1.8 var(--kai);color:#cfe0d2}
+.pk-detail b{color:#f2d090}
+.pk-note{font:12px/1.6 var(--ui);color:#9fc0aa;margin:18px 2px 0;text-align:center}
 .news{background:#fff;color:#252627}
 .news .return{color:#275c4f}
 .news article{padding:4px 5.5% 95px}
@@ -288,28 +339,117 @@ function render(){
 }
 
 
+const pkToast=(m)=>notice(t(m,'Demo only · no backend'))
+const pkSec=(title,more)=>`<h3 class="pk-sec">${title}${more?'<em>'+more+'</em>':''}</h3>`
+const pkCard=(x)=>`<div class="pk-card"><div class="h">${x.h}${x.tag?'<i>'+x.tag+'</i>':''}</div>${x.d?'<div class="d">'+x.d+'</div>':''}${x.m?'<div class="m">'+x.m.map(v=>'<span>· '+v+'</span>').join('')+'</div>':''}${x.prog?'<div class="prog"><i style="width:'+x.prog+'%"></i></div>':''}${x.act?'<button class="btn2" onclick="pkToast(\''+x.act+'\')">'+t(x.act.split('·')[0].trim(),'Try')+'</button>':''}</div>`
+const PK={
+ stats:[['128',t('在管园区资产（处）','Managed properties')],['86',t('入驻军创企业（家）','Veteran businesses')],['240',t('累计活动场次','Events hosted')],[t('1.2万','12k'),t('服务退役人次','Veterans served')]],
+ quick:[['home',t('空置招商','Space leasing')],['park',t('VR 看房','VR tour')],['nav',t('活动报名','Events')],['heart',t('双拥公益','Community')],['star',t('创业政策','Policies')],['user',t('就业岗位','Jobs')]],
+ proj:[
+  {nm:t('星火智慧城','Xinghuo City'),badge:t('核心园区','Flagship'),c1:'#c8161d',c2:'#7a0e12',loc:t('北辰区','Beichen'),vac:t('12 间','12 units'),rate:'85%'},
+  {nm:t('彩虹小镇','Rainbow Town'),badge:t('文创孵化','Culture incubator'),c1:'#d98e2b',c2:'#7a4a12',loc:t('津南区','Jinnan'),vac:t('8 间','8 units'),rate:'76%'},
+  {nm:t('34号商业','No.34 Business'),badge:t('军民融合','Civil-military'),c1:'#b71c1c',c2:'#5a0e0e',loc:t('东丽区','Dongli'),vac:t('5 间','5 units'),rate:'92%'}],
+ news:[
+  [t('「星火智慧城」首批 12 间空置商铺完成招商意向登记','First 12 vacant shops at Xinghuo City signed intent'),t('2026-10-08 · 资产运营','2026-10-08 · Leasing')],
+  [t('退役军人创业补贴政策宣讲会将于本周六举办','Veteran startup subsidy seminar this Saturday'),t('2026-10-07 · 军创孵化','2026-10-07 · Incubation')],
+  [t('「双拥暖心」困难老兵帮扶专项已上线','Care program for veterans in need launched'),t('2026-10-06 · 双拥公益','2026-10-06 · Community')]],
+ junTabs:[['intro',t('基地介绍','About')],['firms',t('军创企业','Businesses')],['jobs',t('就业岗位','Jobs')],['edu',t('赋能学堂','Training')]],
+ pubTabs:[['zy',t('志愿招募','Volunteer')],['td',t('志愿团队','Teams')],['cg',t('双拥成果','Impact')]]
+}
+let pkJun='intro',pkPub='zy',pkProj=0
+function pkTabs(list,cur,fn){return `<div class="pk-chips">${list.map((x,i)=>`<button class="pk-chip${x[0]===cur?' on':''}" onclick="${fn}('${x[0]}')">${x[1]}</button>`).join('')}</div>`}
+function parkHome(){
+ const qmap=[0,1,2,3,2,2]
+ const q=PK.quick.map((x,i)=>`<button class="g" onclick="pkGo(${qmap[i]})">${icon(x[0])}<span>${x[1]}</span></button>`).join('')
+ const p=PK.proj[pkProj]
+ const proj=`<div class="pk-chips">${PK.proj.map((x,i)=>`<button class="pk-chip${i===pkProj?' on':''}" onclick="pkProjSet(${i})">${x.nm}</button>`).join('')}</div>
+ <div class="pk-proj"><div class="ph" style="--c1:${p.c1};--c2:${p.c2}"><b>${p.nm}</b><i>${p.badge}</i></div><div class="pm"><div><b>${p.loc}</b><span>${t('所在区域','District')}</span></div><div><b>${p.vac}</b><span>${t('空置空间','Vacancy')}</span></div><div><b>${p.rate}</b><span>${t('入驻率','Occupancy')}</span></div></div></div>`
+ const nw=`<div class="pk-news">${PK.news.map(x=>`<div class="n"><i></i><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}</div>`
+ return `<div class="pk-hero" style="--pic:url(park-campus.jpg)"><span class="k">${t('星火智慧城 · 园区示意','Xinghuo City · Concept')}</span><div class="t">${t('星火铸梦','Xinghuo City')}<small>${t('退役军人城市更新赋能平台','A hub for veteran entrepreneurs')}</small></div></div>
+ <div class="pk-wrap"><div class="pk-stats">${PK.stats.map(x=>`<div class="s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${pkSec(t('快捷服务','Quick services'))}<div class="pk-grid">${q}</div>
+ ${pkSec(t('重点项目总览','Flagship projects'),t('点击切换','Tap to switch'))}${proj}
+ ${pkSec(t('星火动态','Latest news'))}${nw}<p class="pk-note">${t('演示数据 · 实际信息以园区公布为准','Demo data · actual info subject to the park')}</p></div>`
+}
+function parkSpace(){
+ const units=[
+  {h:t('独立办公室','Private office'),tag:t('可注册','Registrable'),d:t('适合 3—10 人团队，配备独立门禁与办公家具，可办理工商注册地址。','For 3—10 people, with private access and furniture; business registration supported.'),m:[t('星火智慧城 A 座','Xinghuo City A'),t('40—120 ㎡','40—120 m²'),t('即租即用','Move-in ready')],act:t('预约看房 · space','Book a viewing')},
+  {h:t('共享工位','Coworking desk'),tag:t('灵活','Flexible'),d:t('适合刚起步的团队与个人，配备会议室、路演区与高速网络，按日/月计费。','For startups and freelancers, with meeting rooms, pitch area and fast Wi-Fi.'),m:[t('彩虹小镇 2 层','Rainbow Town 2F'),t('日租 / 月租','Daily / Monthly'),t('含会议时长','Meeting hours included')],act:t('咨询空位 · space','Check availability')},
+  {h:t('整层办公空间','Full-floor space'),tag:t('企业总部','HQ'),d:t('整层独立空间，适合已成规模的军创企业总部，可定制隔断与品牌展示。','Full floor for established veteran-owned headquarters; custom layout and branding.'),m:[t('34号商业','No.34 Business'),t('300—800 ㎡','300—800 m²'),t('可冠名','Naming rights')],act:t('获取方案 · space','Request a proposal')}]
+ const p=PK.proj[pkProj]
+ return `<div class="pk-hero" style="--pic:url(park-campus.jpg)"><span class="k">${t('招商资产 · 空间租赁','Leasing · Spaces')}</span><div class="t">${t('招商资产','Space leasing')}<small>${t('从独立工位到整层办公室','From a desk to a full floor')}</small></div></div>
+ <div class="pk-wrap"><div class="pk-stats">${PK.stats.slice(0,2).map(x=>`<div class="s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${pkSec(t('园区概览','Parks'))}<div class="pk-chips">${PK.proj.map((x,i)=>`<button class="pk-chip${i===pkProj?' on':''}" onclick="pkProjSet(${i})">${x.nm}</button>`).join('')}</div>
+ <div class="pk-proj"><div class="ph" style="--c1:${p.c1};--c2:${p.c2}"><b>${p.nm}</b><i>${p.badge}</i></div><div class="pm"><div><b>${p.loc}</b><span>${t('所在区域','District')}</span></div><div><b>${p.vac}</b><span>${t('空置空间','Vacancy')}</span></div><div><b>${p.rate}</b><span>${t('入驻率','Occupancy')}</span></div></div></div>
+ ${pkSec(t('可租空间','Available spaces'))}${units.map(pkCard).join('')}
+ ${pkSec(t('到访咨询','Visit us'))}<div class="pk-detail"><b>${t('星火智慧城一层访客中心','Visitor center, Xinghuo City 1F')}</b><br>${t('工作日 9:00—18:00，可预约专人陪同看房与周边介绍。','Mon—Fri 9:00—18:00. Guided tours available by appointment.')}</div>
+ <p class="pk-note">${t('演示数据 · 空间与政策以实际招商信息为准','Demo data · actual spaces and policies apply')}</p></div>`
+}
+function parkJun(){
+ const intro=`<div class="pk-hero" style="--pic:url(park-training.jpg)"><span class="k">${t('军创孵化 · 政策护航','Incubation · Policy support')}</span><div class="t">${t('星火铸梦军创孵化基地','Veteran Incubation Base')}<small>${t('场地 + 政策 + 培训 + 资源','Space + policy + training + resources')}</small></div></div>
+ <div class="pk-wrap"><div class="pk-stats">${[['3万㎡',t('孵化物理空间','Incubation space')],['32 家',t('入驻军创企业','Veteran businesses')],['500+',t('带动就业人数','Jobs created')],['12 项',t('扶持政策','Support policies')]].map(x=>`<div class="s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ ${pkSec(t('孵化服务清单','Services'))}<div class="pk-tags">${[t('工商注册','Registration'),t('财税代理','Accounting'),t('法律咨询','Legal'),t('融资对接','Financing'),t('场地支持','Space'),t('政策申报','Policy filing'),t('导师陪跑','Mentoring'),t('供应链对接','Supply chain')].map(x=>`<span>${x}</span>`).join('')}</div>
+ ${pkSec(t('孵化扶持政策','Support policies'))}${[
+  {h:t('免租','Rent-free'),d:t('退役军人创办企业入驻，享最长 2 年场地免租支持。','Up to 2 years rent-free for veteran-founded businesses.')},
+  {h:t('补贴','Subsidies'),d:t('一次性创业补贴最高 15 万，社保补贴按月发放。','Startup subsidy up to 150k RMB; monthly social insurance subsidy.')},
+  {h:t('对接','Matchmaking'),d:t('投资机构、供应链与大企业订单定向对接。','Introductions to investors, suppliers and corporate orders.')},
+  {h:t('条件','Eligibility'),d:t('退役军人持股 ≥30%，项目符合园区产业方向即可申报。','Veteran ownership ≥30% and alignment with park industries.')}].map(pkCard).join('')}</div>`
+ const firms=[
+  {h:t('文雅科技','Wenya Tech'),tag:t('智能硬件','Smart hardware'),d:t('退役军人张卫国领衔创办，主营园区智能巡检机器人与安防系统集成。','Founded by veteran Zhang Weiguo; patrol robots and security systems.'),m:[t('年合同额 800 万','8M RMB annual contracts'),t('市级军创示范企业','Municipal model enterprise')],act:t('了解详情 · demo','Learn more')},
+  {h:t('新阅教育','Xinyue Education'),tag:t('教育培训','Education'),d:t('军嫂王海燕创办，主营青少年素质教育与军属职业技能培训。','Founded by military spouse Wang Haiyan; youth education and job training.'),m:[t('累计培训 1200 人次','1,200 people trained'),t('带动 20 余名军属就业','20+ military spouses employed')],act:t('了解详情 · demo','Learn more')},
+  {h:t('精灵体育','Jingling Sports'),tag:t('体育服务','Sports'),d:t('退役运动员刘强主理，主营篮球羽毛球培训与企业团建赛事承办。','Run by retired athlete Liu Qiang; sports coaching and corporate events.'),m:[t('会员 2000+','2,000+ members'),t('承办赛事 30 余场','30+ events hosted')],act:t('了解详情 · demo','Learn more')}]
+ const jobs=[
+  {h:t('园区安保主管','Security supervisor'),tag:'6-8K',d:t('园区安全巡查与团队管理，退役军人优先，五险一金 + 免费食宿。','Patrol and team management; veterans preferred, benefits included.'),m:[t('星火智慧城','Xinghuo City'),t('北辰区','Beichen'),t('经验优先','Experience preferred')],act:t('投递简历 · demo','Apply')},
+  {h:t('物业服务专员','Property specialist'),tag:'4-5K',d:t('业主对接与报修跟进，沟通能力佳，五险一金 + 节日福利。','Resident liaison and maintenance follow-up; good communication skills.'),m:[t('彩虹小镇','Rainbow Town'),t('津南区','Jinnan'),t('五险一金','Full benefits')],act:t('投递简历 · demo','Apply')},
+  {h:t('电商运营助理','E-commerce assistant'),tag:'5-7K',d:t('军创产品线上店铺运营，熟悉主流电商平台，带薪培训 + 绩效奖金。','Online store operations for veteran products; paid training and bonus.'),m:[t('34号商业','No.34 Business'),t('东丽区','Dongli'),t('电商','E-commerce')],act:t('投递简历 · demo','Apply')}]
+ const edu=[t('工商注册与公司设立实务','Company registration'),t('军创企业知识产权保护','IP protection'),t('小团队项目运营方法论','Small-team operations'),t('城市更新行业入门与机会','Urban renewal basics')]
+ let body=''
+ if(pkJun==='intro')body=intro
+ else if(pkJun==='firms')body=`<div class="pk-wrap">${pkSec(t('军创企业风采','Veteran businesses'))}${firms.map(pkCard).join('')}${pkCard({h:t('军创企业入驻报名','Apply for incubation'),d:t('符合条件的退役军人创办企业可申请入驻，享免租与补贴政策。','Eligible veteran-founded businesses may apply for rent-free space and subsidies.'),act:t('入驻报名 · demo','Apply')})}</div>`
+ else if(pkJun==='jobs')body=`<div class="pk-wrap">${pkSec(t('就业岗位','Job openings'))}${jobs.map(pkCard).join('')}</div>`
+ else body=`<div class="pk-wrap">${pkSec(t('创业课程','Training courses'))}${edu.map((x,i)=>pkCard({h:x,tag:t('课程','Course'),d:t('创业导师授课，结合真实案例拆解实操方法。','Taught by mentors with real case studies.'),act:t('查看课程 · demo','View course')})).join('')}${pkSec(t('成果案例','Success stories'))}${pkCard({h:t('创业补贴成果','Subsidy impact'),d:t('累计协助 32 家军创企业申领补贴 480 万元。','Helped 32 businesses claim 4.8M RMB in subsidies.')})}</div>`
+ return (pkJun==='intro'?'':`<div class="pk-hero" style="--pic:url(park-training.jpg)"><span class="k">${t('军创孵化','Incubation')}</span><div class="t">${t('军创孵化','Incubation')}<small>${t('政策 · 岗位 · 风采','Policy · Jobs · Stories')}</small></div></div>`)+pkTabs(PK.junTabs,pkJun,'pkJunSet')+body
+}
+function parkPub(){
+ const zy=[
+  {h:t('社区义诊进园区','Community clinic'),tag:t('社区义诊','Clinic'),d:t('为园区职工与居民提供血压血糖检测、中医问诊与健康咨询。','Health checks and TCM consultation for staff and residents.'),m:[t('招募 12 人','12 volunteers'),t('服务 3 小时','3 hours'),t('星火智慧城 A 座集合','Meet at Xinghuo City A')],act:t('在线报名 · demo','Sign up')},
+  {h:t('敬老院陪伴日','Elder care day'),tag:t('敬老帮扶','Elder care'),d:t('陪伴老兵与孤寡老人聊天、理发、打扫房间，送上慰问物资。','Companionship and care for veterans and elderly residents.'),m:[t('招募 8 人','8 volunteers'),t('服务 4 小时','4 hours'),t('荣军敬老院集合','Meet at care home')],act:t('在线报名 · demo','Sign up')},
+  {h:t('街区环境维护行动','Neighborhood cleanup'),tag:t('环境维护','Cleanup'),d:t('清理园区周边绿化带垃圾与小广告，维护双拥示范街区环境。','Clean up green belts and maintain the demonstration neighborhood.'),m:[t('招募 20 人','20 volunteers'),t('服务 2.5 小时','2.5 hours'),t('彩虹小镇南门集合','Meet at Rainbow Town')],act:t('在线报名 · demo','Sign up')}]
+ const td=[
+  {h:t('星火老兵志愿服务队','Veteran volunteer team'),d:t('退役军人骨干志愿队伍，现有队员 45 人，承担双拥宣传、应急支援与帮扶任务，累计服务超 8000 小时。','45 veterans; 8,000+ hours of service in outreach, emergency support and care.')},
+  {h:t('巾帼暖心志愿队','Women’s volunteer team'),d:t('以军属和女性职工为主力，专注敬老陪伴、儿童助学与心理关怀，被评为区级优秀志愿组织。','Military spouses and female staff; district-level outstanding volunteer team.')},
+  {h:t('青年先锋志愿队','Youth pioneer team'),d:t('园区入驻企业青年员工组成，活跃于大型活动保障、科普助教与城市文明创建一线。','Young employees supporting events, science teaching and community building.')}]
+ const cg=[
+  {h:t('困难老兵帮扶成果','Care for veterans in need'),d:t('累计帮扶困难退役军人 136 人，发放帮扶物资与补助金 42 万元。','Supported 136 veterans in need with 420k RMB in aid.'),prog:72},
+  {h:t('志愿服务时长成果','Volunteer hours'),d:t('注册志愿者 328 人，全年开展志愿活动 96 场，累计服务时长突破 1.2 万小时。','328 volunteers, 96 events and over 12,000 service hours.') ,prog:64},
+  {h:t('双拥共建荣誉成果','Honors'),d:t('获评市级「双拥示范单位」，共建单位达 17 家，军民共建项目落地 9 个。','Municipal model unit; 17 partner organizations and 9 joint projects.'),prog:85}]
+ let body=''
+ if(pkPub==='zy')body=`<div class="pk-wrap">${pkSec(t('志愿招募','Volunteer recruitment'))}${zy.map(pkCard).join('')}</div>`
+ else if(pkPub==='td')body=`<div class="pk-wrap">${pkSec(t('志愿团队','Volunteer teams'))}${td.map(pkCard).join('')}</div>`
+ else body=`<div class="pk-wrap">${pkSec(t('双拥成果','Community impact'))}${cg.map(pkCard).join('')}</div>`
+ return `<div class="pk-hero" style="--pic:url(park-volunteer.jpg)"><span class="k">${t('双拥共建 · 志愿同行','Community · Volunteering')}</span><div class="t">${t('双拥共建','Community')}<small>${t('情系双拥 · 志愿暖军心','Care for those who served')}</small></div></div>`+pkTabs(PK.pubTabs,pkPub,'pkPubSet')+body
+}
+function parkMe(){
+ const g=[['home',t('我的预约','My bookings')],['nav',t('我的订单','My orders')],['star',t('我的申请','My applications')]]
+ return `<div class="pk-hero" style="--pic:url(park-campus.jpg)"><span class="k">${t('个人中心 · 我的星火','Profile · My Xinghuo')}</span><div class="t">${t('个人中心','Profile')}<small>${t('我的星火','My Xinghuo')}</small></div></div>
+ <div class="pk-wrap"><div class="pk-user"><div class="av">${t('退','V')}</div><div><b>${t('访客，您好','Hello, guest')}</b><br><span>${t('演示模式 · 无需登录','Demo mode · no sign-in')}</span></div></div>
+ <div class="pk-grid">${g.map(x=>`<button class="g" onclick="pkToast('${x[1]}')">${icon(x[0])}<span>${x[1]}</span></button>`).join('')}</div>
+ ${pkSec(t('服务说明','About'))}${pkCard({h:t('隐私协议','Privacy'),d:t('仅收集为您提供服务的必要信息，用于活动报名、预约确认与消息通知，严格保密。','Only essential information is collected for bookings and notifications, kept confidential.')})}${pkCard({h:t('关于我们','About us'),d:t('星火筑梦由星火学府（天津）科技有限公司运营，依托三大园区，为退役军人创业、青年就业与社区居民提供一站式服务。','Operated by Xinghuo Academy (Tianjin), serving veterans, youth and local communities across three parks.')})}${pkCard({h:t('客服在线咨询','Contact support'),d:t('工作日 9:00—18:00，为您解答园区、活动与公益相关问题。','Mon—Fri 9:00—18:00 for park, event and community inquiries.'),act:t('在线咨询 · demo','Chat')})}
+ ${pkSec(t('返回','Back'))}${btn(t('查看数字名片','View digital card'),go('card'))}
+ <p class="pk-note">${t('演示页面 · 账号功能需接入后端后开放','Demo page · account features require backend')}</p></div>`
+}
+function parkPage(returnBtn){
+ const tabs=t(['首页','招商资产','军创孵化','双拥共建','个人中心'],['Home','Space','Incubation','Community','Profile'])
+ const body=[parkHome(),parkSpace(),parkJun(),parkPub(),parkMe()][parkTab]
+ return `<main class="inner">${returnBtn}${body}<nav class="parkbar">${tabs.map((v,i)=>`<button aria-pressed="${i===parkTab}" onclick="pkGo(${i})">${icon(['home','park','nav','heart','user'][i])}${v}</button>`).join('')}</nav></main>`
+}
+function pkGo(i){if(i===parkTab)return;parkTab=i;scrollTo(0,0);render()}
+function pkProjSet(i){if(i===pkProj)return;pkProj=i;render()}
+function pkJunSet(k){if(k===pkJun)return;pkJun=k;render()}
+function pkPubSet(k){if(k===pkPub)return;pkPub=k;render()}
 function article(page){
  const returnBtn=btn(previous[previous.length-1]==='home'?t('返回首页','Home'):t('返回名片','My card'),'openOrigin()','card','return')
- if(page==='park'){
- const tabs=t(['首页','招商资产','军创孵化','双拥共建','个人中心'],['Home','Space','Startups','Partners','Profile'])
- const copy=t([
- ['退役军人城市更新赋能平台','深耕城市更新，让闲置楼宇成为创业空间。','星火智慧城将办公空间、企业服务与创业课堂带进同一座园区。退役军人可以在这里寻找创业伙伴，了解入驻流程，也可以带着项目与导师面对面交流。','<strong>使命</strong>　盘活存量空间，支持退役军人就业创业。','<strong>愿景</strong>　让园区成为有温度的创业社区。','<strong>价值观</strong>　以客户为中心，以奋斗者为本。'],
- ['招商资产','从独立工位到整层办公室，团队可以根据人数和业务阶段选择合适的空间。','<strong>共享空间</strong>　适合刚起步的团队，配备会议室和路演区。','<strong>到访咨询</strong>　星火智慧城一层访客中心。'],
- ['军创孵化','退役军人创业团队可从一份简短的项目介绍开始，梳理客户需求、产品方向与初期预算。','<strong>项目陪跑</strong>　创业导师和团队一起讨论项目计划，再通过小型路演收集反馈。'],
- ['双拥共建','连接园区企业、社区与退役军人服务力量，围绕就业和技能开展交流。','<strong>活动方向</strong>　企业开放日、职业分享会、家庭科普课堂。'],
- ['个人中心','当前为访客演示，无需登录。点击下方按钮可返回数字名片，查看联系人和到访路线。']
- ],[
- ['A hub for veteran entrepreneurs','From vacant buildings to welcoming workplaces, Xinghuo City connects founders, mentors and local employers.','Find space, meet a mentor or bring a new project to the community.'],
- ['Office space','From a shared desk to a private office, find a space that fits your team. Visit the reception desk on the ground floor.'],
- ['Startup incubation','Review ideas and budgets with a mentor and collect feedback at small pitch sessions.'],
- ['Community programs','Join an open day, a career workshop or a science class for families.'],
- ['Profile','Guest preview. Open the digital card for contact details.']
- ])[parkTab]
- return `<main class="inner">${returnBtn}<div class="cover"><small>${t('星火智慧城 · 园区示意','Xinghuo City · Concept')}</small></div>
- <section class="copy"><h2>${t('星火铸梦','Xinghuo City')}</h2><h3>${copy[0]}</h3>${copy.slice(1).map(v=>'<p>'+v+'</p>').join('')}
- ${parkTab===4?btn(t('查看名片','View card'),go('card')):''}</section>
- <nav class="parkbar">${tabs.map((v,i)=>`<button aria-pressed="${i===parkTab}" onclick="parkTab=${i};scrollTo(0,0);render()">${icon(['home','park','nav','heart','user'][i])}${v}</button>`).join('')}</nav></main>`
- }
+ if(page==='park')return parkPage(returnBtn)
  if(page==='news'){
  return `<main class="inner">${returnBtn}<article>
  <h2>${t('科技进校园｜中科星火走进津门小学，一座纸桥里的科学课','Science in the classroom: How strong is a paper bridge?')}</h2>
