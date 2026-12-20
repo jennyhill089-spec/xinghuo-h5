@@ -20,6 +20,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .screen.on{opacity:1;visibility:visible}
 .wrap{min-height:100%;display:flex;flex-direction:column;padding:calc(60px + var(--top)) 7% calc(40px + var(--bottom))}
 .topbar{position:absolute;left:0;right:0;top:0;z-index:5;height:calc(56px + var(--top));padding:calc(12px + var(--top)) 6% 0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#0009,transparent)}
+.tb-left{display:flex;align-items:center;gap:10px}
+.navhome{font-size:13px;letter-spacing:.1em;color:#d8c9a3;border:1px solid var(--line);padding:5px 9px;border-radius:2px}
+.navhome:active{background:#cdb48422}
 .brand{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:.14em;color:#e0d5b8}
 .brand .sun{width:20px;height:20px;border-radius:50%;background:repeating-conic-gradient(#cdb484 0 4deg,transparent 4deg 16deg);opacity:.85;display:inline-block}
 .share{border:1px solid var(--line);padding:8px 14px;font-size:13px;letter-spacing:.12em;color:#d8c9a3;border-radius:2px}
@@ -92,9 +95,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .actions3 button{display:flex;flex-direction:column;align-items:center;gap:8px}
 .actions3 .ico{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--gold)}
 .actions3 .lb{font-size:12px;color:#bdb6a4}
-.dots{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:6}
-.dots button{width:6px;height:6px;border-radius:50%;background:#cdb48440;transition:.3s}
-.dots button.on{background:var(--gold);box-shadow:0 0 0 4px #cdb48422}
+.dots{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;z-index:6}
+.dots button{width:24px;height:24px;display:grid;place-items:center;position:relative}
+.dots button::after{content:'';width:6px;height:6px;border-radius:50%;background:#cdb48440;transition:.3s}
+.dots button.on::after{background:var(--gold);box-shadow:0 0 0 4px #cdb48422}
+.dots button[data-tip]:hover::before{content:attr(data-tip);position:absolute;right:28px;white-space:nowrap;font-size:11px;letter-spacing:.08em;color:#d8c9a3;background:#0d0d0ce8;border:1px solid var(--line);padding:4px 8px;pointer-events:none}
 #toast{position:fixed;left:50%;bottom:calc(12% + var(--bottom));transform:translateX(-50%);background:#e8d6a8;color:#1a2b22;padding:10px 20px;font-size:14px;border-radius:3px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:86%;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1}
 @media(max-height:700px){.art-ring{width:min(60vw,230px)}.section-title{margin:30px 0 4px}}
@@ -169,23 +174,36 @@ let cur='home',els={}
 function showToast(t){toastEl.textContent=t+'（演示）';toastEl.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(()=>toastEl.classList.remove('show'),1900)}
 function build(){
  Object.entries(PAGE).forEach(function(e){var k=e[0],p=e[1];var s=document.createElement('section');s.className='screen '+p.c;s.dataset.k=k;s.innerHTML=p.h;app.appendChild(s);els[k]=s})
- var d=document.createElement('div');d.className='dots';Object.keys(PAGE).forEach(function(){d.appendChild(document.createElement('button'))});app.appendChild(d)
+ Object.keys(els).forEach(function(k){
+  if(k==='home')return
+  var s=els[k];var b=document.createElement('button');b.className='navhome';b.dataset.go='home';b.textContent='‹ 目录'
+  var tb=s.querySelector('.topbar')
+  if(tb){
+   var brand=tb.querySelector('.brand');var left=document.createElement('div');left.className='tb-left'
+   tb.insertBefore(left,tb.firstChild);left.appendChild(b);if(brand)left.appendChild(brand)
+  }else{
+   b.style.cssText='position:absolute;top:calc(14px + var(--top));left:6%;z-index:7';s.appendChild(b)
+  }
+ })
+ var d=document.createElement('div');d.className='dots';var keys=Object.keys(PAGE)
+ keys.forEach(function(k){var b=document.createElement('button');b.dataset.go=k;b.dataset.tip=PAGE[k].t;d.appendChild(b)})
+ app.appendChild(d)
  app.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   var a=e.target.closest('[data-act]');if(a){showToast(a.dataset.act)}
  })
 }
-function go(k){
+function go(k,rep){
  if(!PAGE[k])k='home';cur=k
  Object.keys(els).forEach(function(n){els[n].classList.toggle('on',n===k)})
  var keys=Object.keys(PAGE);var dots=app.querySelectorAll('.dots button')
  for(var i=0;i<dots.length;i++)dots[i].classList.toggle('on',keys[i]===k)
  document.title='星火铸梦 · '+PAGE[k].t
  els[k].scrollTop=0
- if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)
+ if(location.hash!=='#'+k){rep?history.replaceState(null,'','#'+k):history.pushState(null,'','#'+k)}
 }
-build();go(PAGE[location.hash.slice(1)]?location.hash.slice(1):'home')
-window.addEventListener('hashchange',function(){go(location.hash.slice(1)||'home')})
+build();go(PAGE[location.hash.slice(1)]?location.hash.slice(1):'home',true)
+window.addEventListener('hashchange',function(){go(location.hash.slice(1)||'home',true)})
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){})}
 </script>
 </body>
