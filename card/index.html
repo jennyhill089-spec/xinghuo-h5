@@ -5,6 +5,9 @@
 window.addEventListener('load',function(){var go=function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js';s.async=true;document.head.appendChild(s)};if('requestIdleCallback' in window){requestIdleCallback(go,{timeout:3000})}else{setTimeout(go,1500)}})
 </script>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#003b31">
 <meta name="description" content="星火学府数字名片体验，了解个人履历、园区服务与科普活动。">
@@ -140,6 +143,7 @@ input{display:block;border:1px solid #bed3c9;border-radius:9px;width:100%;paddin
 .pk-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 14px}
 .pk-chip{font:14px/1 var(--kai);padding:8px 15px;border-radius:18px;background:#0b4235;border:1px solid #e8cc9233;color:#cfe0d2}
 .pk-chip.on{background:linear-gradient(#e0241e,#9e0b16);border-color:transparent;color:#fff;font-weight:700}
+.park-tab-1 .pk-chip.on{background:linear-gradient(#c9a063,#8a6d33)}
 .pk-proj{background:linear-gradient(135deg,#0b483a,#073229);border:1px solid #e8cc9233;border-radius:14px;overflow:hidden}
 .pk-proj .ph{background:linear-gradient(135deg,var(--c1),var(--c2));padding:16px;display:flex;align-items:center;justify-content:space-between}
 .pk-proj .ph b{font:700 20px/1.3 var(--kai);color:#fff}
@@ -346,9 +350,9 @@ const PK={
  stats:[['128',t('在管园区资产（处）','Managed properties')],['86',t('入驻军创企业（家）','Veteran businesses')],['240',t('累计活动场次','Events hosted')],[t('1.2万','12k'),t('服务退役人次','Veterans served')]],
  quick:[['home',t('空置招商','Space leasing')],['park',t('VR 看房','VR tour')],['nav',t('活动报名','Events')],['heart',t('双拥公益','Community')],['star',t('创业政策','Policies')],['user',t('就业岗位','Jobs')]],
  proj:[
-  {nm:t('星火智慧城','Xinghuo City'),badge:t('核心园区','Flagship'),c1:'#c8161d',c2:'#7a0e12',loc:t('北辰区','Beichen'),vac:t('12 间','12 units'),rate:'85%'},
-  {nm:t('彩虹小镇','Rainbow Town'),badge:t('文创孵化','Culture incubator'),c1:'#d98e2b',c2:'#7a4a12',loc:t('津南区','Jinnan'),vac:t('8 间','8 units'),rate:'76%'},
-  {nm:t('34号商业','No.34 Business'),badge:t('军民融合','Civil-military'),c1:'#b71c1c',c2:'#5a0e0e',loc:t('东丽区','Dongli'),vac:t('5 间','5 units'),rate:'92%'}],
+  {nm:t('星火智慧城','Xinghuo City'),badge:t('核心园区','Flagship'),c1:'#2f7d63',c2:'#14503f',loc:t('北辰区','Beichen'),vac:t('12 间','12 units'),rate:'85%'},
+  {nm:t('彩虹小镇','Rainbow Town'),badge:t('文创孵化','Culture incubator'),c1:'#c9a063',c2:'#8a6a33',loc:t('津南区','Jinnan'),vac:t('8 间','8 units'),rate:'76%'},
+  {nm:t('34号商业','No.34 Business'),badge:t('军民融合','Civil-military'),c1:'#4a8f7a',c2:'#245846',loc:t('东丽区','Dongli'),vac:t('5 间','5 units'),rate:'92%'}],
  news:[
   [t('「星火智慧城」首批 12 间空置商铺完成招商意向登记','First 12 vacant shops at Xinghuo City signed intent'),t('2026-10-08 · 资产运营','2026-10-08 · Leasing')],
   [t('退役军人创业补贴政策宣讲会将于本周六举办','Veteran startup subsidy seminar this Saturday'),t('2026-10-07 · 军创孵化','2026-10-07 · Incubation')],
@@ -437,7 +441,7 @@ function parkMe(){
 function parkPage(returnBtn){
  const tabs=t(['首页','招商资产','军创孵化','双拥共建','个人中心'],['Home','Space','Incubation','Community','Profile'])
  const body=[parkHome(),parkSpace(),parkJun(),parkPub(),parkMe()][parkTab]
- return `<main class="inner">${returnBtn}${body}<nav class="parkbar">${tabs.map((v,i)=>`<button aria-pressed="${i===parkTab}" onclick="pkGo(${i})">${icon(['home','park','nav','heart','user'][i])}${v}</button>`).join('')}</nav></main>`
+ return `<main class="inner park-tab-${parkTab}">${returnBtn}${body}<nav class="parkbar">${tabs.map((v,i)=>`<button aria-pressed="${i===parkTab}" onclick="pkGo(${i})">${icon(['home','park','nav','heart','user'][i])}${v}</button>`).join('')}</nav></main>`
 }
 function pkGo(i){if(i===parkTab)return;parkTab=i;scrollTo(0,0);render()}
 function pkProjSet(i){if(i===pkProj)return;pkProj=i;render()}
