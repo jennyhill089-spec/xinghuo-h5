@@ -1,7 +1,7 @@
 /* 星火 H5 · 浏览器本地缓存
  * 更新内容后，把 VERSION 改一下（如 v2），用户下次打开会自动换到新缓存。
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'xinghuo-' + VERSION;
 const BASE = new URL('./', self.registration.scope);
 
@@ -13,12 +13,11 @@ const PRECACHE = [
   'card/park.webp',
   'card/portrait.webp',
   'card/science.webp',
-  'card/teahouse.png',
+  'card/teahouse.jpg',
   'invite/index.html',
-  'invite/banquet.png',
-  'invite/banquet_clean.png',
-  'invite/corridor.png',
-  'invite/teahouse.png'
+  'invite/banquet.jpg',
+  'invite/corridor.jpg',
+  'invite/teahouse.jpg'
 ].map(function (p) { return new URL(p, BASE).href; });
 
 self.addEventListener('install', function (e) {
