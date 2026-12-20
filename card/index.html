@@ -342,5 +342,6 @@ async function copyID(){try{await navigator.clipboard.writeText('yangshutong_xh'
 function downloadCard(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCARD','VERSION:3.0','N:'+person+';;;;','FN:'+person,'TITLE:'+job,'NOTE:WeChat yangshutong_xh','END:VCARD',''].join('\r\n')],{type:'text/vcard;charset=utf-8'}));a.download='Xinghuo.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);modal.close()}
 if(!modal.close)modal.close=()=>modal.removeAttribute('open')
 window.onhashchange=render;history.scrollRestoration='manual';render()
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){})}
 </script></html>
 
