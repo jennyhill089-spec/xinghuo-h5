@@ -381,8 +381,8 @@ function parkSpace(){
  <p class="pk-note">${t('演示数据 · 空间与政策以实际招商信息为准','Demo data · actual spaces and policies apply')}</p></div>`
 }
 function parkJun(){
- const intro=`<div class="pk-hero" style="--pic:url(park-training.jpg)"><span class="k">${t('军创孵化 · 政策护航','Incubation · Policy support')}</span><div class="t">${t('星火铸梦军创孵化基地','Veteran Incubation Base')}<small>${t('场地 + 政策 + 培训 + 资源','Space + policy + training + resources')}</small></div></div>
- <div class="pk-wrap"><div class="pk-stats">${[['3万㎡',t('孵化物理空间','Incubation space')],['32 家',t('入驻军创企业','Veteran businesses')],['500+',t('带动就业人数','Jobs created')],['12 项',t('扶持政策','Support policies')]].map(x=>`<div class="s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ const introHero=`<div class="pk-hero" style="--pic:url(park-training.jpg)"><span class="k">${t('军创孵化 · 政策护航','Incubation · Policy support')}</span><div class="t">${t('星火铸梦军创孵化基地','Veteran Incubation Base')}<small>${t('场地 + 政策 + 培训 + 资源','Space + policy + training + resources')}</small></div></div>`
+ const intro=`<div class="pk-wrap"><div class="pk-stats">${[['3万㎡',t('孵化物理空间','Incubation space')],['32 家',t('入驻军创企业','Veteran businesses')],['500+',t('带动就业人数','Jobs created')],['12 项',t('扶持政策','Support policies')]].map(x=>`<div class="s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
  ${pkSec(t('孵化服务清单','Services'))}<div class="pk-tags">${[t('工商注册','Registration'),t('财税代理','Accounting'),t('法律咨询','Legal'),t('融资对接','Financing'),t('场地支持','Space'),t('政策申报','Policy filing'),t('导师陪跑','Mentoring'),t('供应链对接','Supply chain')].map(x=>`<span>${x}</span>`).join('')}</div>
  ${pkSec(t('孵化扶持政策','Support policies'))}${[
   {h:t('免租','Rent-free'),d:t('退役军人创办企业入驻，享最长 2 年场地免租支持。','Up to 2 years rent-free for veteran-founded businesses.')},
@@ -403,7 +403,8 @@ function parkJun(){
  else if(pkJun==='firms')body=`<div class="pk-wrap">${pkSec(t('军创企业风采','Veteran businesses'))}${firms.map(pkCard).join('')}${pkCard({h:t('军创企业入驻报名','Apply for incubation'),d:t('符合条件的退役军人创办企业可申请入驻，享免租与补贴政策。','Eligible veteran-founded businesses may apply for rent-free space and subsidies.'),act:t('入驻报名 · demo','Apply')})}</div>`
  else if(pkJun==='jobs')body=`<div class="pk-wrap">${pkSec(t('就业岗位','Job openings'))}${jobs.map(pkCard).join('')}</div>`
  else body=`<div class="pk-wrap">${pkSec(t('创业课程','Training courses'))}${edu.map((x,i)=>pkCard({h:x,tag:t('课程','Course'),d:t('创业导师授课，结合真实案例拆解实操方法。','Taught by mentors with real case studies.'),act:t('查看课程 · demo','View course')})).join('')}${pkSec(t('成果案例','Success stories'))}${pkCard({h:t('创业补贴成果','Subsidy impact'),d:t('累计协助 32 家军创企业申领补贴 480 万元。','Helped 32 businesses claim 4.8M RMB in subsidies.')})}</div>`
- return (pkJun==='intro'?'':`<div class="pk-hero" style="--pic:url(park-training.jpg)"><span class="k">${t('军创孵化','Incubation')}</span><div class="t">${t('军创孵化','Incubation')}<small>${t('政策 · 岗位 · 风采','Policy · Jobs · Stories')}</small></div></div>`)+pkTabs(PK.junTabs,pkJun,'pkJunSet')+body
+ const hero=pkJun==='intro'?introHero:`<div class="pk-hero" style="--pic:url(park-training.jpg)"><span class="k">${t('军创孵化','Incubation')}</span><div class="t">${t('军创孵化','Incubation')}<small>${t('政策 · 岗位 · 风采','Policy · Jobs · Stories')}</small></div></div>`
+ return hero+pkTabs(PK.junTabs,pkJun,'pkJunSet')+body
 }
 function parkPub(){
  const zy=[
