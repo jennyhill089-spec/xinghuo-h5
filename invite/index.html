@@ -20,9 +20,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .screen.on{opacity:1;visibility:visible}
 .wrap{min-height:100%;display:flex;flex-direction:column;padding:calc(60px + var(--top)) 7% calc(40px + var(--bottom))}
 .topbar{position:absolute;left:0;right:0;top:0;z-index:5;height:calc(56px + var(--top));padding:calc(12px + var(--top)) 6% 0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#0009,transparent)}
-.tb-left{display:flex;align-items:center;gap:10px}
-.navhome{font-size:13px;letter-spacing:.1em;color:#d8c9a3;border:1px solid var(--line);padding:5px 9px;border-radius:2px}
-.navhome:active{background:#cdb48422}
 .brand{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:.14em;color:#e0d5b8}
 .brand .sun{width:20px;height:20px;border-radius:50%;background:repeating-conic-gradient(#cdb484 0 4deg,transparent 4deg 16deg);opacity:.85;display:inline-block}
 .share{border:1px solid var(--line);padding:8px 14px;font-size:13px;letter-spacing:.12em;color:#d8c9a3;border-radius:2px}
@@ -174,17 +171,6 @@ let cur='home',els={}
 function showToast(t){toastEl.textContent=t+'（演示）';toastEl.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(()=>toastEl.classList.remove('show'),1900)}
 function build(){
  Object.entries(PAGE).forEach(function(e){var k=e[0],p=e[1];var s=document.createElement('section');s.className='screen '+p.c;s.dataset.k=k;s.innerHTML=p.h;app.appendChild(s);els[k]=s})
- Object.keys(els).forEach(function(k){
-  if(k==='home')return
-  var s=els[k];var b=document.createElement('button');b.className='navhome';b.dataset.go='home';b.textContent='‹ 目录'
-  var tb=s.querySelector('.topbar')
-  if(tb){
-   var brand=tb.querySelector('.brand');var left=document.createElement('div');left.className='tb-left'
-   tb.insertBefore(left,tb.firstChild);left.appendChild(b);if(brand)left.appendChild(brand)
-  }else{
-   b.style.cssText='position:absolute;top:calc(14px + var(--top));left:6%;z-index:7';s.appendChild(b)
-  }
- })
  var d=document.createElement('div');d.className='dots';var keys=Object.keys(PAGE)
  keys.forEach(function(k){var b=document.createElement('button');b.dataset.go=k;b.dataset.tip=PAGE[k].t;d.appendChild(b)})
  app.appendChild(d)
