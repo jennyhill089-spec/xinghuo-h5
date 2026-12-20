@@ -1,0 +1,6 @@
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+# macOS
+.DS_Store

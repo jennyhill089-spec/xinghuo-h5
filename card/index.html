@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003b31">
+<meta name="description" content="星火学府数字名片体验，了解个人履历、园区服务与科普活动。">
+<link rel="preload" href="portrait.webp" as="image">
+<title>星火学府 · 数字名片</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#003b31;--gold:#e8cc92;--kai:"Kaiti SC","STKaiti","KaiTi","Songti SC","Noto Serif CJK SC",serif;--ui:"PingFang SC","Microsoft YaHei",sans-serif;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:16px/1.6 var(--ui);background:var(--ink);color:#f9faf2;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer;touch-action:manipulation;transition:transform .16s,background-color .16s,filter .16s}
+button:focus-visible{outline:3px solid #db9334;outline-offset:-3px}
+button:active{transform:scale(.975);filter:brightness(.95)}
+svg{width:1.18em;height:1.18em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p{margin:0}
+#app{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;padding-top:var(--top)}
+.home:before,.detail:before{content:"";display:block;height:4px;background:linear-gradient(100deg,#ac894a,#eed397 45%,#bd985f 72%,#e3c58e)}
+.home{background:radial-gradient(ellipse at 82% 7%,#32624c45,transparent 36%),linear-gradient(to top,#eef1e9,#d1dfd0 110px,#527865 212px,#104538 280px,#00392f 395px);padding-bottom:calc(42px + var(--bottom))}
+header{border-bottom:1px solid #ebd8ac2a}
+.head,.hero,.sample{width:min(86.4%,520px);margin:auto}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand,.tools,.lang,.btn,.row,.line,footer,.tag,.logos,.return,.parkbar,.byline,.author{display:flex;align-items:center}
+.brand{font:700 22px/1 var(--kai);letter-spacing:.13em;color:#f4e3b7;gap:12px}
+.brand i{height:40px;width:40px;display:grid;place-items:center;border-radius:10px;border:1px solid #e1c68e77;background:#004336;box-shadow:inset 0 0 0 3px #093c30}
+.brand svg{width:23px;height:23px}
+.lang{gap:1px;font:15px/1.2 var(--kai);color:#c9dbcf}
+.lang svg{color:#e0c38b;margin-right:5px}
+.lang button{min-height:40px;padding:0 8px;position:relative;isolation:isolate}
+.lang [aria-pressed=true]{color:#ffedc8}
+.lang [aria-pressed=true]:before{content:"";position:absolute;inset:5px 0;background:#e9cf9329;border-radius:7px;z-index:-1}
+.tools{gap:13px}
+.btn{justify-content:center;gap:8px;min-height:48px;padding:0 8px;border-radius:10px;box-shadow:0 7px 17px #001f1838;color:#133a2d;background:linear-gradient(112deg,#f4dba4,#dcba7d);font:500 16px/1.2 var(--kai);letter-spacing:.04em}
+.tools .btn{min-height:40px;padding:0 17px;font-size:15px;box-shadow:none}
+.hero{text-align:center;padding:clamp(38px,6.8vh,62px) 0 clamp(44px,7.6vh,66px);font-family:var(--kai)}
+.tag{display:inline-flex;border:1px solid #e1d5a748;border-radius:24px;color:#e2d8b7;gap:9px;padding:5px 17px;font-size:14px;letter-spacing:.16em}
+.tag svg{color:var(--gold)}
+h1{font:700 clamp(24px,8.05vw,43px)/1.42 var(--kai);letter-spacing:.06em;margin:22px -2% 0;color:#f9fbf4;text-shadow:0 2px 5px #052e2744}
+h1 span{color:#f2d79b}
+.hero p{color:#cbded2;font-size:16px;line-height:1.68;letter-spacing:.015em;text-wrap:pretty;margin:0 auto 34px;max-width:27em}
+.hero p:before{content:"";display:block;background:linear-gradient(90deg,#e0b46d33,#e4c38e,#e0b46d33);height:1px;width:88px;margin:24px auto 21px}
+.row{gap:14px}
+.row .btn{flex:1}
+.hero .btn:first-child{flex:1.16}
+.outline{color:#f7e5b9;background:#16433540;border:1px solid #e2cfa46b;box-shadow:none}
+.detail{padding-bottom:calc(22px + var(--bottom));background:linear-gradient(to bottom,#00392f 0,#073d32 min(44vw,250px),#426652 min(64vw,360px),#cbdacb min(95vw,510px),#e6ece1 78%,#f2f4ef)}
+.detail .sample{width:min(94.3%,570px);padding-top:13px}
+.card{display:block;position:relative;container-type:inline-size;--cw:1cqw;aspect-ratio:16/9;width:100%;border-radius:clamp(14px,4.6vw,23px);box-shadow:0 10px 24px #0d2b252b,inset 0 0 0 1px #ffffff8c;color:#302d25;overflow:hidden;text-align:left;background:#f6f1ec url(portrait.webp) 57% 67%/114% auto no-repeat}
+.logos{position:absolute;inset:0 4% auto;height:19%;z-index:1;justify-content:space-between}
+.logos button{height:100%;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:calc(.65 * var(--cw));font:700 calc(2.9 * var(--cw))/1 var(--ui);color:#963934;position:relative}
+.logos button+button:before{content:"";position:absolute;left:0;height:34%;border-left:1px solid #a590713d}
+.logos button:active{background:#fff9;border-radius:calc(2 * var(--cw))}
+.logos svg{width:calc(4.8 * var(--cw));height:calc(4.8 * var(--cw));stroke-width:2}
+.logos button:first-child{font:700 calc(3.5 * var(--cw)) var(--kai)}
+.logos button:nth-child(2){color:#23654e}
+.logos button:nth-child(3){color:#283d6d}
+.logos button:nth-child(4){color:#775426}
+.logos button:last-child{flex:0 0 10%;color:#315b3f}
+.logo{fill:currentColor;stroke:none}
+.identity{position:absolute;inset:19% 0 0;text-align:left}
+.info{position:absolute;left:6.2%;top:1.5%;width:45%;display:grid;gap:calc(1.7 * var(--cw))}
+.name{display:flex;align-items:baseline;gap:calc(1.7 * var(--cw));font:700 calc(6.1 * var(--cw))/1.25 var(--kai);letter-spacing:.025em}
+.roman{font:600 calc(2.7 * var(--cw))/1.1 Arial,sans-serif;color:#407357;letter-spacing:.04em}
+.role{font-size:calc(3.15 * var(--cw));line-height:1.3;font-weight:600;color:#5f4924;border-left:calc(.56 * var(--cw)) solid #ba9852;padding-left:calc(1.4 * var(--cw))}
+.focus{display:block;line-height:1.58;font-size:calc(2.88 * var(--cw));letter-spacing:.02em;padding:calc(1.5 * var(--cw)) calc(1.8 * var(--cw));background:#fff7;border:1px solid #ba945a4f;border-radius:calc(1.5 * var(--cw));color:#4c463c}
+.focus strong{display:block;color:#123f34;letter-spacing:.08em}
+.mini{display:flex;align-items:center;gap:calc(1.2 * var(--cw));font:500 calc(2.84 * var(--cw))/1.35 var(--ui);color:#604a2d}
+.mini svg{color:#967037;width:calc(3.25 * var(--cw));height:calc(3.25 * var(--cw))}
+.medals{position:absolute;right:3.5%;top:1%;width:18%;height:94%;display:flex;flex-direction:column;justify-content:space-around}
+.medals b{display:grid;place-items:center;position:relative;color:#634318;font:700 calc(2.1 * var(--cw))/1.05 var(--kai);height:17%;text-align:center}
+.medals svg{position:absolute;width:100%;height:100%;fill:#b28c42;stroke:none}
+.panel,dialog{margin-top:13px;background:#fefefe;color:#163c33;box-shadow:0 3px 9px #0d38201b;border:1px solid #e9ece7;border-radius:19px;padding:15px}
+.panel .row{gap:11px}
+.panel .btn{font-weight:500;letter-spacing:0;min-height:49px;border-radius:14px;box-shadow:0 2px 4px #07372911}
+.panel .btn:first-child,.dark{color:white;background:var(--ink)}
+.panel .btn:last-child{color:#554728;border:1px solid #c9b994;background:#f6f0df}
+.panel .btn:last-child svg{color:#876631}
+.line{width:100%;text-align:left;gap:13px;margin-top:19px;min-height:60px;padding:4px 0}
+.line i{width:36px;height:36px;border-radius:50%;background:#e3ebe7;display:grid;place-items:center;color:#184d42}
+.line span{flex:1;line-height:1.5;font-size:15px}
+.line small{display:block;color:#66746d;font:14px/1.6 var(--kai)}
+.line b{font-size:13px;color:#496959;font-weight:400;display:flex;align-items:center;gap:4px}
+footer{justify-content:space-between;margin:15px 0 0;font:14px/1.5 var(--kai);color:#315746}
+footer>button{min-height:42px}
+footer .lang{color:#496358;font-size:14px}
+footer .lang button{padding:0 5px}
+footer .lang [aria-pressed=true]{color:#183f33;font-weight:700}
+footer .lang [aria-pressed=true]:before{background:none}
+dialog{margin:auto;width:min(91%,420px);padding:25px;border:0}
+dialog::backdrop{background:#001d19a8;backdrop-filter:blur(4px)}
+dialog h2{font:700 24px/1.4 var(--kai);margin:0 0 14px}
+dialog p{color:#455f55;margin:12px 0}
+dialog .btn{width:100%;margin-top:18px}
+input{display:block;border:1px solid #bed3c9;border-radius:9px;width:100%;padding:10px;margin:4px 0 12px}
+.close{float:right;font:26px/1 var(--ui);width:32px;height:32px}
+#msg{position:fixed;bottom:10%;background:#123e35;color:white;border-radius:12px;padding:10px 20px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:9}
+#msg:empty{display:none}
+.art{width:100%;height:auto;stroke:none}
+
+
+.inner{max-width:660px;margin:auto;padding-bottom:calc(38px + var(--bottom))}
+.return{font:16px/1.4 var(--kai);margin:0 5%;min-height:48px;gap:8px;color:#f7e2b1}
+.project .return{position:absolute;z-index:1;top:calc(12px + var(--top));min-height:36px;background:#00382dc9;padding:0 12px;border:1px solid #fff5;border-radius:22px;font-size:14px;color:white}
+.project .cover{position:relative;aspect-ratio:1.32;background:linear-gradient(0deg,#003b31 1%,#003b31ca 14%,transparent 46%),url(park.webp) center/cover}
+.cover small{position:absolute;right:5%;top:20px;color:white;text-shadow:0 1px 4px #183126}
+.project .copy{margin:-12% 5.5% 0;position:relative;color:#d0ded3;font:16px/1.9 var(--kai)}
+.copy h2{color:#f2d090;font:700 clamp(42px,12vw,66px)/1.26 "STXingkai","STKaiti",var(--kai);letter-spacing:.06em;text-shadow:0 2px 6px #0d2d23}
+.copy h3{font:normal 17px/1.6 var(--kai);color:#f0d9a8;letter-spacing:.06em;margin:4px 0 20px}
+.copy p{margin:11px 0}
+.copy strong{color:#f6dfae}
+.project .inner{padding-bottom:calc(88px + var(--bottom))}
+.parkbar,.author{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,660px);background:#243f34;border-top:1px solid #c6b38577;padding:6px 0 calc(6px + var(--bottom))}
+.parkbar button{flex:1;font-size:13px;min-height:54px;color:#ddd8bd}
+.parkbar svg{display:block;width:34px;height:28px;margin:0 auto 1px;padding:4px;border-radius:9px}
+.parkbar [aria-pressed=true]{color:#ffdfa7}
+.parkbar [aria-pressed=true] svg{background:#edd1a12b}
+.news{background:#fff;color:#252627}
+.news .return{color:#275c4f}
+.news article{padding:4px 5.5% 95px}
+.news h2{font:600 24px/1.48 var(--kai)}
+.byline{gap:12px;flex-wrap:wrap;color:#546d8c;font-size:14px;margin:15px 0 25px}
+.byline small{color:#777;font-size:13px}
+.news img{display:block;width:100%;border-radius:6px}
+.news p{text-indent:2em;font:17px/2 var(--kai);margin:20px 0}
+.author{background:#fff;border-color:#efefef;justify-content:space-between;color:#2c4f74;padding:8px 5% calc(8px + var(--bottom));font-size:14px}
+.author span{display:flex;align-items:center;gap:8px}
+.author button{min-height:40px;display:flex;align-items:center;gap:6px}
+.author [aria-pressed=true]{color:#be424c}
+.author [aria-pressed=true] svg{fill:currentColor}
+.story{margin:10px 6%;font:17px/1.9 var(--kai);color:#d3e6d8}
+.story h2{color:var(--gold);font-size:33px;margin:12px 0}
+.story p{margin-bottom:24px}
+.story details{border-top:1px solid #c4d1b633;padding:14px 4px}
+summary{color:#f4d8a8;cursor:pointer}
+.story details p{margin:12px 0}
+.story .btn{width:100%;margin-top:30px}
+.academy .ac-hero{position:relative;aspect-ratio:2.05;margin:-2px 0 0;background:linear-gradient(0deg,#003b31 2%,#003b31b0 30%,#003b3126 70%),url(park.webp) center/cover;border-bottom:1px solid #e8cc9255}
+.academy .ac-hero.tea{background:linear-gradient(0deg,#003b31 4%,#003b31c4 34%,#003b3133 72%),url(teahouse.png) center/cover}
+.academy .ac-hero .ac-badge{position:absolute;left:6%;bottom:16px;font:500 12px/1.5 var(--ui);letter-spacing:.24em;color:#f3dda8;text-shadow:0 1px 5px #062e25}
+.academy .ac-eyebrow{margin:22px 6% 0;font:500 11px/1.5 var(--ui);letter-spacing:.3em;color:#c9a86a;text-transform:uppercase}
+.academy .ac-title{margin:8px 6% 0;font:700 clamp(32px,9vw,44px)/1.28 "STXingkai","STKaiti",var(--kai);letter-spacing:.08em;color:#f4e0ae;text-shadow:0 2px 6px #0d2d23}
+.academy .ac-title .ac-en{display:block;font:400 13px/1.6 var(--ui);letter-spacing:.22em;color:#bcd0bd;margin-top:6px}
+.academy .ac-intro{margin:14px 6% 8px;font:16px/1.95 var(--kai);color:#dbe9de}
+.academy .ac-rule{height:1px;margin:18px 6% 6px;background:linear-gradient(90deg,#e8cc92aa,#e8cc9222)}
+.academy .ac-list{margin:12px 6% 0;display:grid;gap:14px}
+.academy .ac-card{position:relative;background:linear-gradient(135deg,#0a463a,#07362d);border:1px solid #e8cc9233;border-radius:14px;padding:18px 18px 16px 62px;box-shadow:0 6px 16px #00241c55}
+.academy .ac-card .ac-num{position:absolute;left:18px;top:18px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #e8cc9277;border-radius:50%;font:600 15px/1 var(--kai);color:#f3dda8}
+.academy .ac-card .ac-num svg{width:18px;height:18px;fill:none;stroke:#f3dda8;stroke-width:1.6}
+.academy .ac-card h3{margin:1px 0 6px;font:700 20px/1.4 var(--kai);letter-spacing:.06em;color:#f6e3b6}
+.academy .ac-card h3 .ac-arrow{float:right;font:400 15px/1.4 var(--kai);color:#c9a86a;transition:transform .25s}
+.academy .ac-card[open] h3 .ac-arrow,.academy .ac-card:not([open]) h3 .ac-arrow{transform:rotate(0)}
+.academy .ac-card summary{list-style:none;cursor:pointer}
+.academy .ac-card summary::-webkit-details-marker{display:none}
+.academy .ac-card p{margin:4px 0 0;font:15px/1.85 var(--kai);color:#cbddd0}
+.academy .ac-foot{margin:22px 6% 0}
+.academy .ac-foot .btn{width:100%}
+:lang(en){letter-spacing:normal}
+html:lang(en){--kai:Georgia,serif}
+html:lang(en) .logos button{font:600 calc(2.65 * var(--cw)) Arial}
+html:lang(en) .medals b{font-size:calc(1.9 * var(--cw))}
+html:lang(en) .parkbar button{font-size:12px}
+html:lang(en) .focus{font-size:calc(2.7 * var(--cw))}
+html:lang(en) .hero .btn{font-size:14px}
+@media(max-width:380px){.hero p{font-size:15px}.btn{font-size:15px;gap:6px}.row{gap:10px}.panel{padding:13px}.panel .row{gap:8px}.head{gap:10px}.tools{gap:9px}.tools .btn{padding:0 12px}.tag{letter-spacing:.1em}.parkbar button{font-size:12px}}
+@media(max-width:350px){.btn{font-size:14px;padding:0 4px;gap:4px}.hero p{font-size:14px}.hero{padding:30px 0 35px}.tools .btn{font-size:14px}.lang button{padding:0 6px}.line{margin-top:10px}.hero p:before{margin:16px auto}.hero p{margin-bottom:23px}.head{padding:14px 0}footer{font-size:13px}}
+@media(min-width:740px){.head{width:min(90%,1160px)}.project .inner{position:relative}.head{flex-wrap:nowrap}.author{padding-left:28px;padding-right:28px}}
+@media(min-width:960px){
+.home{background:radial-gradient(ellipse at 77% 33%,#155648,transparent 50%),linear-gradient(120deg,#002e27,#034338)}
+.home main{width:min(90%,1160px);margin:auto;display:grid;grid-template-columns:43% 50%;gap:7%;align-items:center;min-height:calc(100svh - 118px);padding:32px 0}
+.hero,.sample{width:100%}.hero{text-align:left;padding:20px 0}.hero p{margin:0 0 32px;font-size:18px}
+.hero p:before{margin-left:0}h1{font-size:clamp(36px,3.68vw,46px);margin-left:0}.hero .row{max-width:410px}.btn{min-height:52px}
+}
+@media(prefers-reduced-motion:no-preference){main,dialog[open]{animation:reveal .24s ease-out}@keyframes reveal{from{opacity:.2;transform:translateY(5px)}}}
+
+@media(max-width:480px){.head{align-items:flex-start;flex-direction:column}}
+@media(max-height:680px) and (max-width:500px){.hero{padding-block:28px 34px}.hero p{margin-bottom:22px}.hero p:before{margin:15px auto}.head{padding-block:12px;gap:6px}h1{margin-top:14px}}
+@media(max-width:350px){.hero p{line-height:1.56}}
+@media(hover:hover){.logos button:hover{background:#fff9;border-radius:calc(2 * var(--cw))}.btn:hover{filter:brightness(1.05)}}
+@supports not (width:1cqw){
+.card{--cw:min(.864vw,5.2px)}
+.detail .card{--cw:min(.943vw,5.7px)}
+@media(min-width:960px){.home .card{--cw:min(.45vw,5.8px)}}
+}
+</style>
+</head>
+<body><div id="app"></div><dialog id="modal" aria-labelledby="dialog-title"></dialog><div id="msg" role="status"></div>
+<script>
+
+
+const icons={globe:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2Q4 12 12 22Q20 12 12 2',card:'M2 4h20v16H2zM6 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0M5 16q3-5 6 0M14 10h5m-5 4h4',shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',save:'M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6',pin:'M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12M9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0',chat:'M3 19l1-4a9 8 0 1 1 4 4zM8 11h.1m4 0h.1m4 0h.1',park:'M2 21h20M5 21V5l10-3v19M15 9h5v12M9 8h2m-2 4h2m-2 4h2',book:'M2 5Q7 3 12 6Q17 3 22 5v15q-5-2-10 1-5-3-10-1zM12 6v15',atom:'M2 12a10 4 0 1 0 20 0a10 4 0 1 0-20 0M12 2a4 10 0 1 0 0 20a4 10 0 1 0 0-20M12 12h.1',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>',logo='<svg class="logo" viewBox="0 0 40 44"><path d="M19 1C22 14 1 17 5 32Q7 39 17 42C7 29 31 21 19 1M25 8Q30 17 20 28Q13 37 22 43C19 35 42 25 25 8M35 20Q36 27 29 34L25 42Q43 36 35 20"/></svg>'
+let en=false,person='杨树通',job='董事长',timer,prev='',pos={}
+const t=(a,b)=>en?b:a,esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(label,action,k='',cls='btn')=>'<button class="'+cls+'" onclick="'+action+'">'+(k?icon(k):'')+label+'</button>',go=p=>"location.hash='"+p+"'",notice=s=>{msg.textContent=s;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',2200)}
+
+Object.assign(icons,{
+  nav:'M21 3 3 11l8 2 2 8z',
+  translate:'M2 5h12M8 2v3M12 5Q10 12 3 16M5 9q2 4 6 6M12 22l5-13 5 13m-8-4h6',
+  copy:'M9 9h12v12H9zM15 5V3H3v12h2',
+  home:'M3 11l9-8 9 8v10H3zM9 21v-7h6v7',
+  heart:'M12 21 3 12A5.5 5.5 0 0 1 12 5 5.5 5.5 0 0 1 21 12Z',
+  user:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2Z',
+  cup:'M3 8h14v5a7 7 0 0 1-14 0zM17 9h2q5 3-2 6M3 21h16M9 2q-2 2 0 3M14 2q-2 2 0 3',
+  star:'M12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9Z'
+})
+const wechat='<svg viewBox="0 0 26 23" aria-hidden="true" style="stroke:none;fill:currentColor"><path fill-rule="evenodd" d="M10 1a9.5 8 0 0 0-6 14.3L3 18.5l4-2 2.5.5C7 11 13 6 19.3 7A9.5 8 0 0 0 10 1M6 6a1.2 1.2 0 1 1 2.4 0 1.2 1.2 0 1 1-2.4 0m6.5 0a1.2 1.2 0 1 1 2.4 0 1.2 1.2 0 1 1-2.4 0M18 8a7.6 6.4 0 1 0 2.1 12.5L24 22l-1.1-3A7.6 6.4 0 0 0 18 8m-4 4a1 1 0 1 1 2 0 1 1 0 1 1-2 0m5 0a1 1 0 1 1 2 0 1 1 0 1 1-2 0"/></svg>'
+const app=document.getElementById('app'),modal=document.getElementById('modal'),msg=document.getElementById('msg')
+let parkTab=0,liked=false,edited=false
+const pages=['home','card','academy','park','news','tea']
+const previous=[]
+const language=(top=false)=>`<div class="lang">${top?icon('translate'):''}<button lang="zh-CN" aria-pressed="${!en}" onclick="switchLang(false)">中文</button><button lang="en" aria-pressed="${en}" onclick="switchLang(true)">English</button></div>`
+function switchLang(next){if(next!==en){en=next;render()}}
+function medallion(label){
+ const branch='<path fill="none" stroke="currentColor" stroke-width=".7" d="M30 39Q0 30 12 6"/>'+Array.from({length:8},(_,i)=>`<path transform="translate(${[11,9,8,8.4,10.2,13.4,17.6,22.5][i]} ${[8,12,17,22,26,30,34,37][i]}) rotate(${[-150,-160,-175,168,150,139,128,113][i]})" d="M0 0Q-4 4-2 8Q1 5 0 0M.4 0Q5 2 5 6Q1 5 .4 0"/>`).join('')
+ return `<b><svg viewBox="0 0 66 42" aria-hidden="true">${branch}<g transform="translate(66) scale(-1 1)">${branch}</g></svg>${label}</b>`
+}
+function card(){
+ const words=t(['星火学府','星火智慧城','中科星火','星火茶社'],['Academy','City','Science','Tea'])
+ const actions=['academy','park','news','tea']
+ const custom=person!=='林致远'
+ const open=prev==='home'?go('card'):"pop('bio')"
+ return `<div class="card">
+ <div class="logos">${words.map((word,i)=>btn(word,go(actions[i]),['book','park','atom','cup'][i],'')).join('')}<button aria-label="${t('个人履历','Profile')}" onclick="pop('bio')">${logo}</button></div>
+ <button class="identity" onclick="${open}">
+ <span class="info">
+ <span class="name">${esc(person)}<span class="roman">${custom?'':'YANG SHU TONG'}</span></span>
+ <span class="role">${esc(en&&job==='董事长'?'Chairman':job)}</span>
+ <span class="focus"><strong>${t('中科灵大智能科学中心','Zhongke Lingda Science Center')}${t(' · ',' · ')}${t('星火智控（天津）科技有限公司','Xinghuo (Tianjin) Technology')}</strong>${t('聚焦"三航三碳"商业生态运营商，城市更新以空间盘活、重点产业招商与运营服务为主；产业基金以空天科技、低空经济为方向；科技文创以人工智能与科学教育、生命科学与文化传媒为抓手。','Focused on the "three aviation & three carbon" business ecosystem.')}</span>
+ <span class="mini">${icon('chat')}yangshutong_xh</span>
+ <span class="mini">${icon('pin')}${t('天津市东丽区 · 金钟街道','Dongli · Tianjin')}</span>
+ </span>
+ <span class="medals">${t(['副道<br>东丽区工商联','天开华苑<br> enterprises','鑫恩华<br>创投之星','天津市<br>科技型企业','鑫恩华<br>绿色企业'],['Chamber','Enterprise','Investor','Tech firm','Green firm']).map(medallion).join('')}</span>
+ </button>
+ </div>`
+}
+function contact(){
+ return `<div class="panel"><div class="row">
+ ${btn(t('保存到通讯录','Save contact'),"pop('save')",'save')}
+ ${btn(t('一键导航','Directions'),"pop('map')",'nav')}</div>
+ ${btn('<i>'+icon('chat')+'</i><span><small>'+t('微信','WeChat')+'</small>yangshutong_xh</span><b>'+icon('copy')+t('复制','Copy')+'</b>',"copyID()",'','line')}</div>`
+}
+function landing(){
+ const login=edited?t('编辑名片','Edit card'):t('微信登录','Sign in')
+ return `<header><div class="head">
+ <button class="brand" onclick="location.hash='academy'"><i>${icon('card')}</i>${t('星火学府','Xinghuo')}</button>
+ <div class="tools">${language(true)}${btn((edited?icon('edit'):wechat)+login,"pop('edit')")}</div>
+ </div></header>
+ <main><section class="hero">
+ <div class="tag">${icon('shield')}${t('星火学府 · 数字名片体验','XINGHUO ACADEMY')}</div>
+ <h1><span>${t('专属数字名片，','Your digital card')}</span><br>${t('让专业形象触手可及','Made to connect')}</h1>
+ <p>${t('面向星火学府成员与生态伙伴的数字名片平台。定制个人海报，展示业务亮点与荣誉履历。轻触品牌标识，了解旗下项目，一键保存联系方式，让每一次相识都有下文。','A digital card for Xinghuo Academy members and partners. Personalize your profile, explore our projects and keep in touch.')}</p>
+ <div class="row">${btn(edited?icon('edit')+login:wechat+t('微信一键登录','WeChat sign-in'),"pop('edit')")}
+ ${btn(edited?t('查看我的名片','My card'):t('查看示例名片','View card'),go('card'),'','btn outline')}</div>
+ </section><section class="sample">${card()}${contact()}</section></main>`
+}
+function detail(){
+ return `<main class="sample">${card()}${contact()}<footer>
+ <button aria-label="${t('返回星火学府首页','Return home')}" onclick="backTo('home')">${t('数字名片 · 星火学府首页','Xinghuo · Home')}</button>${language()}</footer></main>`
+}
+function backTo(fallback){
+ if(previous.length && previous[previous.length-1]===fallback) history.back()
+ else location.hash=fallback
+}
+function openOrigin(){
+ if(previous.length&&['card','home'].includes(previous[previous.length-1])) history.back()
+ else location.hash='card'
+}
+function render(){
+ const target=location.hash.slice(1)
+ const page=pages.includes(target)?target:'home'
+ if(page!==prev){
+   if(prev){pos[prev]=scrollY;if(previous[previous.length-1]===page)previous.pop();else previous.push(prev)}
+   if(page==='park')parkTab=0
+   prev=page
+ }else pos[page]=scrollY
+ if(modal.open)modal.close()
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.querySelector('meta[name=theme-color]').content=page==='news'?'#ffffff':'#003b31'
+ document.title=({home:t('星火学府 · 数字名片','Xinghuo Digital Card'),card:person+' | '+t('星火学府','Xinghuo'),park:t('星火铸梦','Xinghuo City'),news:t('科技进校园','Science at school'),academy:t('星火学府','Academy'),tea:t('星火茶社','Xinghuo Tea')})[page]
+ app.className=page==='card'?'detail':page==='park'?'project':page
+ app.innerHTML=page==='home'?landing():page==='card'?detail():article(page)
+ window.scrollTo(0,pos[page]||0)
+}
+
+
+function article(page){
+ const returnBtn=btn(previous[previous.length-1]==='home'?t('返回首页','Home'):t('返回名片','My card'),'openOrigin()','card','return')
+ if(page==='park'){
+ const tabs=t(['首页','招商资产','军创孵化','双拥共建','个人中心'],['Home','Space','Startups','Partners','Profile'])
+ const copy=t([
+ ['退役军人城市更新赋能平台','深耕城市更新，让闲置楼宇成为创业空间。','星火智慧城将办公空间、企业服务与创业课堂带进同一座园区。退役军人可以在这里寻找创业伙伴，了解入驻流程，也可以带着项目与导师面对面交流。','<strong>使命</strong>　盘活存量空间，支持退役军人就业创业。','<strong>愿景</strong>　让园区成为有温度的创业社区。','<strong>价值观</strong>　以客户为中心，以奋斗者为本。'],
+ ['招商资产','从独立工位到整层办公室，团队可以根据人数和业务阶段选择合适的空间。','<strong>共享空间</strong>　适合刚起步的团队，配备会议室和路演区。','<strong>到访咨询</strong>　星火智慧城一层访客中心。'],
+ ['军创孵化','退役军人创业团队可从一份简短的项目介绍开始，梳理客户需求、产品方向与初期预算。','<strong>项目陪跑</strong>　创业导师和团队一起讨论项目计划，再通过小型路演收集反馈。'],
+ ['双拥共建','连接园区企业、社区与退役军人服务力量，围绕就业和技能开展交流。','<strong>活动方向</strong>　企业开放日、职业分享会、家庭科普课堂。'],
+ ['个人中心','当前为访客演示，无需登录。点击下方按钮可返回数字名片，查看联系人和到访路线。']
+ ],[
+ ['A hub for veteran entrepreneurs','From vacant buildings to welcoming workplaces, Xinghuo City connects founders, mentors and local employers.','Find space, meet a mentor or bring a new project to the community.'],
+ ['Office space','From a shared desk to a private office, find a space that fits your team. Visit the reception desk on the ground floor.'],
+ ['Startup incubation','Review ideas and budgets with a mentor and collect feedback at small pitch sessions.'],
+ ['Community programs','Join an open day, a career workshop or a science class for families.'],
+ ['Profile','Guest preview. Open the digital card for contact details.']
+ ])[parkTab]
+ return `<main class="inner">${returnBtn}<div class="cover"><small>${t('星火智慧城 · 园区示意','Xinghuo City · Concept')}</small></div>
+ <section class="copy"><h2>${t('星火铸梦','Xinghuo City')}</h2><h3>${copy[0]}</h3>${copy.slice(1).map(v=>'<p>'+v+'</p>').join('')}
+ ${parkTab===4?btn(t('查看名片','View card'),go('card')):''}</section>
+ <nav class="parkbar">${tabs.map((v,i)=>`<button aria-pressed="${i===parkTab}" onclick="parkTab=${i};scrollTo(0,0);render()">${icon(['home','park','nav','heart','user'][i])}${v}</button>`).join('')}</nav></main>`
+ }
+ if(page==='news'){
+ return `<main class="inner">${returnBtn}<article>
+ <h2>${t('科技进校园｜中科星火走进津门小学，一座纸桥里的科学课','Science in the classroom: How strong is a paper bridge?')}</h2>
+ <div class="byline">${t('中科星火智能科学中心','Xinghuo Science')}<small>${t('天津 · 示例文章','Tianjin · Sample story')}</small></div>
+ <img src="science.webp" width="1672" height="941" style="height:auto" alt="${t('纸桥承重实验示意图','Paper bridge experiment illustration')}">
+ <p>${t('一张纸能托起多少枚硬币？在这堂科普课上，同学们把两摞书当作桥墩，搭起了自己的第一座纸桥。','How many coins can a sheet of paper hold? Students placed a sheet across two stacks of books to find out.')}</p>
+ <p>${t('平放的纸很快就弯了。把同样一张纸来回折成波浪形，再搭在间隔相同的书堆上。第一枚、第二枚、第三枚……桥面依然稳稳地托住了硬币。','The flat paper bent almost immediately. The class folded the same paper like an accordion and tried again. This time the bridge held coin after coin.')}</p>
+ <p>${t('纸没有换，桥墩也没有挪，改变的只有桥面的形状。回家后，你也可以试试不同的折法，看看哪座桥最结实。','The material and the span stayed the same. Only the shape changed. What other folds could make a stronger bridge?')}</p>
+ </article><div class="author"><span>${icon('atom')}${t('中科星火','Xinghuo Science')}</span><button aria-pressed="${liked}" onclick="liked=!liked;render()">${icon('heart')}${liked?t('已赞','Liked'):t('点赞','Like')}</button></div></main>`
+ }
+const tea=page==='tea'
+if(tea){
+ const cards=t([['围炉茶话','选择一款茶，从一段创业经历聊起。每次交流围绕一个实际经营问题展开。'],['来访交流','在名片中复制微信号，说明到访人数和希望交流的主题。']],[['Tea table','Meet fellow founders and share a business challenge over tea.'],['Plan a visit','Copy the WeChat ID on the card to discuss your visit.']])
+ const gs=['cup','chat']
+ return `<main class="inner academy">${returnBtn}<div class="ac-hero tea"><span class="ac-badge">${t('星火茶社 · 围炉共话','XINGHUO TEA HOUSE')}</span></div><div class="ac-eyebrow">${t('Tea · Talk · Together','Tea · Talk · Together')}</div><h2 class="ac-title">${t('星火茶社','Xinghuo Tea House')}<span class="ac-en">${t('一席茶，三五人，慢下来聊一聊','A pot of tea, good company, real talk')}</span></h2><p class="ac-intro">${t('和园区里的创业伙伴聊聊近况，也认识新的朋友。','Catch up with fellow founders and make new connections over tea.')}</p><div class="ac-rule"></div><div class="ac-list">${cards.map((v,i)=>`<details class="ac-card" ${i===0?'open':''}><summary><span class="ac-num">${icon(gs[i])}</span><h3>${v[0]}<span class="ac-arrow">${i===0?'−':'+'}</span></h3></summary><p>${v[1]}</p></details>`).join('')}</div><div class="ac-foot">${btn(t('查看个人名片','View card'),go('card'),'card')}</div></main>`
+}
+if(page==='academy'){
+ const cards=t([['企业走访','走进园区，了解企业如何选择办公空间、组建第一支团队。'],['创业课堂','围绕市场调研、产品定价和团队分工，带着实际问题进行小组讨论。'],['主题沙龙','邀请同行分享一个真实的经营难题，交流各自的解法。']],[['Company visits','Visit the park and explore how founders choose offices and build teams.'],['Workshops','Discuss pricing, market research and team roles.'],['Roundtables','Explore a real business challenge with your peers.']])
+ const gs=['book','atom','chat']
+ return `<main class="inner academy">${returnBtn}<div class="ac-hero"><span class="ac-badge">${t('星火学府 · 创业成长','XINGHUO ACADEMY')}</span></div><div class="ac-eyebrow">${t('Learning · Practice · Growth','Learning · Practice · Growth')}</div><h2 class="ac-title">${t('星火学府','Xinghuo Academy')}<span class="ac-en">${t('把课堂搬进企业，与创业者同行','Learn with founders, grow together')}</span></h2><p class="ac-intro">${t('通过走访、研讨和同行交流，一起解决创业与经营中的实际问题。','Through visits, workshops and peer dialogue, we solve real problems in business.')}</p><div class="ac-rule"></div><div class="ac-list">${cards.map((v,i)=>`<details class="ac-card" ${i===0?'open':''}><summary><span class="ac-num">${icon(gs[i])}</span><h3>${v[0]}<span class="ac-arrow">${i===0?'−':'+'}</span></h3></summary><p>${v[1]}</p></details>`).join('')}</div><div class="ac-foot">${btn(t('查看个人名片','View card'),go('card'),'card')}</div></main>`
+}
+const items=tea?t([['围炉茶话','选择一款茶，从一段创业经历聊起。每次交流围绕一个实际经营问题展开。'],['来访交流','在名片中复制微信号，说明到访人数和希望交流的主题。']],[['Tea table','Meet fellow founders and share a business challenge over tea.'],['Plan a visit','Copy the WeChat ID on the card to discuss your visit.']]):[]
+return `<main class="inner">${returnBtn}<section class="story"><h2>${icon(tea?'cup':'book')} ${tea?t('星火茶社','Xinghuo Tea'):t('星火学府','Xinghuo Academy')}</h2><p>${tea?t('一席茶，三五人。和园区里的创业伙伴聊聊近况，也认识新的朋友。','Meet entrepreneurs and make new connections over tea.'):''}</p>${items.map((v,i)=>`<details ${i===0?'open':''}><summary>${v[0]}</summary><p>${v[1]}</p></details>`).join('')}${btn(t('查看个人名片','View card'),go('card'),'card')}</section></main>`
+}
+
+
+function pop(kind){
+const edit=kind==='edit',save=kind==='save',map=kind==='map'
+modal.innerHTML='<button aria-label="'+t('关闭','Close')+'" class="close" onclick="modal.close()">×</button><h2 id="dialog-title">' +(edit?(edited?t('编辑名片','Edit card'):t('微信登录体验','WeChat preview')):save?t('保存联系人','Save contact'):map?t('到访导航','Directions'):esc(person))+'</h2>'+(edit?'<p>'+t('演示模式，无需微信授权。修改姓名和职务即可预览名片。','Try the card without signing in to WeChat.')+'</p><form onsubmit="event.preventDefault();edited=true;person=this.n.value.trim()||person;job=this.j.value.trim()||job;modal.close();location.hash=\'card\';render()"><label>'+t('姓名','Name')+'<input name="n" required maxlength="5" value="'+esc(person)+'"></label><label>'+t('公司与职务','Company and title')+'<input name="j" required maxlength="12" value="'+esc(job)+'"></label><small>'+t('仅在当前页面预览，刷新后恢复示例。','Preview only. Refresh to reset.')+'</small><button class="btn dark">'+t('预览名片','Preview')+'</button></form>':save?'<p>'+esc(person)+'<br>'+esc(job)+'<br>'+t('将下载示例联系人文件，打开后可导入通讯录。','Open the downloaded sample file to import this contact.')+'</p>'+btn(t('下载名片文件','Download vCard'),'downloadCard()','save','btn dark'):map?'<svg class="art" viewBox="0 0 320 160"><rect width="320" height="160" fill="#deeadb"/><path stroke="white" stroke-width="15" d="M0 36h320M0 124h320M70 0v160M224 0v160M0 80h320"/><path stroke="#137665" stroke-width="6" d="M34 124H70V80H224"/><circle cx="34" cy="124" r="7" fill="#137665"/><circle cx="224" cy="80" r="10" fill="#ce9036"/></svg><p>'+t('星火智慧城 · 访客中心<br>路线示意，演示版未接入地图。','Visitor center · Illustrative route only')+'</p>'+btn(t('知道了','Close'),'modal.close()','','btn dark'):'<p>'+esc(job)+'</p><p>'+t('从事商业生态运营、产业基金与科技文创，欢迎交流园区招商、产业合作与科普活动。','Focused on business ecosystems, industry funds and science education. Let’s explore partnerships.')+'</p>'+btn(t('返回名片','Back'),'modal.close()','','btn dark'))
+if(modal.showModal)modal.showModal();else modal.setAttribute("open","")}
+async function copyID(){try{await navigator.clipboard.writeText('yangshutong_xh');notice(t('微信号已复制','WeChat ID copied'))}catch{prompt(t('请复制微信号','Copy WeChat ID'),'yangshutong_xh')}}
+function downloadCard(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCARD','VERSION:3.0','N:'+person+';;;;','FN:'+person,'TITLE:'+job,'NOTE:WeChat yangshutong_xh','END:VCARD',''].join('\r\n')],{type:'text/vcard;charset=utf-8'}));a.download='Xinghuo.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);modal.close()}
+if(!modal.close)modal.close=()=>modal.removeAttribute('open')
+window.onhashchange=render;history.scrollRestoration='manual';render()
+</script></html>
+
