@@ -359,10 +359,10 @@ const PK={
 let pkJun='intro',pkPub='zy',pkProj=0
 function pkTabs(list,cur,fn){return `<div class="pk-chips">${list.map((x,i)=>`<button class="pk-chip${x[0]===cur?' on':''}" onclick="${fn}('${x[0]}')">${x[1]}</button>`).join('')}</div>`}
 function parkHome(){
- const copy=t([
+ const copy=t(
  ['退役军人城市更新赋能平台','深耕城市更新，让闲置楼宇成为创业空间。','星火智慧城将办公空间、企业服务与创业课堂带进同一座园区。退役军人可以在这里寻找创业伙伴，了解入驻流程，也可以带着项目与导师面对面交流。','<strong>使命</strong>　盘活存量空间，支持退役军人就业创业。','<strong>愿景</strong>　让园区成为有温度的创业社区。','<strong>价值观</strong>　以客户为中心，以奋斗者为本。'],
  ['A hub for veteran entrepreneurs','From vacant buildings to welcoming workplaces, Xinghuo City connects founders, mentors and local employers.','Find space, meet a mentor or bring a new project to the community.']
- ])
+ )
  return `<div class="cover"><small>${t('星火智慧城 · 园区示意','Xinghuo City · Concept')}</small></div>
  <section class="copy"><h2>${t('星火铸梦','Xinghuo City')}</h2><h3>${copy[0]}</h3>${copy.slice(1).map(v=>'<p>'+v+'</p>').join('')}</section>`
 }
